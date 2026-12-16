@@ -1,0 +1,140 @@
+:root {
+  --cream: #fbf7f0;
+  --paper: #ffffff;
+  --ink: #2d2a26;
+  --muted: #6b645b;
+  --green: #3f6b4a;
+  --green-dark: #2f5238;
+  --wheat: #e9b949;
+  --line: #e7dfd2;
+  --radius: 14px;
+  --max: 1040px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  color: var(--ink);
+  background: var(--cream);
+  line-height: 1.65;
+  font-size: 18px;
+}
+h1, h2, h3, .brand, nav, .btn, .eyebrow, .placeholder-tag {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; margin: 0 0 .5em; }
+h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); line-height: 1.25; margin: 0 0 .6em; }
+h3 { font-size: 1.15rem; margin: 0 0 .4em; }
+a { color: var(--green); }
+img { max-width: 100%; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 22px; }
+
+/* Prototype banner */
+.proto-banner {
+  background: var(--ink); color: #fff; text-align: center;
+  font: 14px/1.4 system-ui, sans-serif; padding: 8px 16px;
+}
+
+/* Header */
+header.site { background: var(--paper); border-bottom: 1px solid var(--line); }
+header.site .wrap {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap; padding-top: 14px; padding-bottom: 14px;
+}
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: 1.05rem; }
+.brand svg { flex: none; }
+nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 6px; }
+nav a {
+  display: block; padding: 8px 12px; border-radius: 999px;
+  text-decoration: none; color: var(--ink); font-size: .95rem;
+}
+nav a:hover { background: var(--cream); }
+nav a[aria-current="page"] { background: var(--cream); font-weight: 600; }
+nav a.nav-donate { background: var(--green); color: #fff; }
+nav a.nav-donate:hover, nav a.nav-donate[aria-current="page"] { background: var(--green-dark); color: #fff; }
+
+/* Hero */
+.hero { padding: 72px 0 56px; }
+.hero p.lead { font-size: 1.25rem; color: var(--muted); max-width: 40em; }
+.eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; color: var(--green); font-weight: 700; margin-bottom: .6em; }
+.page-head { padding: 56px 0 24px; }
+.page-head p { color: var(--muted); font-size: 1.15rem; max-width: 40em; }
+
+/* Buttons */
+.btn {
+  display: inline-block; padding: 12px 22px; border-radius: 999px;
+  background: var(--green); color: #fff; text-decoration: none; font-weight: 600;
+  border: 2px solid var(--green);
+}
+.btn:hover { background: var(--green-dark); border-color: var(--green-dark); }
+.btn.secondary { background: transparent; color: var(--green); }
+.btn.secondary:hover { background: var(--paper); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+
+/* Sections and cards */
+section { padding: 40px 0; }
+section.alt { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.card {
+  background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 24px;
+}
+section.alt .card { background: var(--cream); }
+.card .icon { font-size: 1.8rem; line-height: 1; margin-bottom: 10px; }
+.card p { margin: 0; color: var(--muted); }
+.steps { counter-reset: step; list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+.steps li { counter-increment: step; position: relative; padding-left: 52px; }
+.steps li::before {
+  content: counter(step); position: absolute; left: 0; top: 2px;
+  width: 36px; height: 36px; border-radius: 50%; background: var(--wheat); color: var(--ink);
+  font: 700 1rem/36px system-ui, sans-serif; text-align: center;
+}
+.callout {
+  background: #fff8e6; border-left: 5px solid var(--wheat); border-radius: 8px;
+  padding: 16px 20px; margin: 20px 0;
+}
+.two-col { display: grid; gap: 32px; grid-template-columns: 1fr; }
+@media (min-width: 820px) { .two-col { grid-template-columns: 3fr 2fr; } }
+
+/* Board */
+.person { text-align: center; }
+.avatar {
+  width: 88px; height: 88px; border-radius: 50%; margin: 0 auto 12px;
+  background: var(--cream); border: 2px dashed var(--line);
+  display: flex; align-items: center; justify-content: center;
+  font: 700 1.4rem system-ui, sans-serif; color: var(--muted);
+}
+.person .role { font-family: system-ui, sans-serif; color: var(--green); font-weight: 600; font-size: .9rem; }
+
+/* Donate embed placeholder */
+.embed-placeholder {
+  border: 3px dashed var(--wheat); border-radius: var(--radius); background: #fffdf6;
+  min-height: 360px; padding: 32px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center; gap: 8px;
+}
+.embed-placeholder strong { font-family: system-ui, sans-serif; font-size: 1.2rem; }
+
+/* Placeholder marking: anything still to be filled in */
+.placeholder {
+  background: #fff3c4; outline: 1px dashed #c99a00; border-radius: 4px; padding: 0 3px;
+}
+.placeholder-tag {
+  display: inline-block; background: #c99a00; color: #fff; font-size: .7rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .05em; border-radius: 4px; padding: 1px 6px;
+  vertical-align: middle; margin-right: 4px;
+}
+
+/* Contact form (non-functional in prototype) */
+form.contact { display: grid; gap: 14px; }
+form.contact label { font-family: system-ui, sans-serif; font-weight: 600; font-size: .95rem; display: grid; gap: 6px; }
+form.contact input, form.contact textarea {
+  font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; width: 100%;
+}
+form.contact button { justify-self: start; cursor: pointer; font-size: 1rem; }
+
+/* Footer */
+footer.site { background: var(--ink); color: #d9d3c9; padding: 36px 0; margin-top: 40px; font-size: .95rem; }
+footer.site a { color: #fff; }
+footer.site .wrap { display: grid; gap: 12px; }
+footer.site p { margin: 0; }
